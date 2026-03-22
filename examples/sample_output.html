@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冰冰 - 简历</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Roboto:wght@400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Source Han Sans SC', sans-serif;
+    background: #fff;
+    color: #333;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .sidebar {
+    width: 56mm;
+    background: #F7F8F9;
+    padding: 13mm 5.5mm 10mm 6mm;
+    flex-shrink: 0;
+  }
+
+  .sidebar .name {
+    font-size: 22pt;
+    font-weight: 900;
+    color: #000;
+    letter-spacing: 0.6pt;
+    line-height: 1.25;
+    margin-bottom: 12pt;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 4pt;
+    margin-bottom: 5pt;
+    font-size: 6.8pt;
+    color: #333;
+    line-height: 1.5;
+  }
+  .contact-label {
+    font-size: 6pt;
+    color: #7F8C8D;
+    font-weight: 500;
+    min-width: 14pt;
+    flex-shrink: 0;
+  }
+  .contact-item a { color: #333; text-decoration: none; }
+
+  .main {
+    flex: 1;
+    background: #fff;
+    padding: 13mm 7mm 10mm 7mm;
+  }
+
+  .section { margin-bottom: 8pt; }
+  .section:last-child { margin-bottom: 0; }
+  .section-title {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #000;
+    padding-bottom: 2.5pt;
+    border-bottom: 1.2pt solid #000;
+    margin-bottom: 5pt;
+  }
+
+  .summary-hl {
+    font-size: 8pt;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 3pt;
+    line-height: 1.6;
+  }
+  .summary-list { list-style: none; }
+  .summary-list li {
+    font-size: 7.5pt;
+    color: #333;
+    padding-left: 9pt;
+    position: relative;
+    margin-bottom: 1.5pt;
+    line-height: 1.6;
+  }
+  .summary-list li::before {
+    content: '·';
+    position: absolute;
+    left: 2pt; top: 0;
+    color: #555;
+    font-weight: 700;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3pt;
+    margin-top: 2pt;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 6pt;
+    color: #000;
+    background: #EBEDEF;
+    border-radius: 2pt;
+    padding: 1pt 3.5pt;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1pt;
+  }
+  .edu-school {
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #000;
+  }
+  .edu-date {
+    font-family: 'Roboto', 'Helvetica', sans-serif;
+    font-size: 7pt;
+    color: #7F8C8D;
+    white-space: nowrap;
+  }
+  .edu-detail {
+    font-size: 7.5pt;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  .exp-entry {
+    padding-bottom: 6pt;
+    margin-bottom: 6pt;
+    border-bottom: 0.5pt solid #E0E0E0;
+  }
+  .exp-entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5pt;
+  }
+  .exp-company {
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #000;
+  }
+  .exp-date {
+    font-family: 'Roboto', 'Helvetica', sans-serif;
+    font-size: 7pt;
+    color: #7F8C8D;
+    white-space: nowrap;
+  }
+  .exp-role {
+    font-size: 7.2pt;
+    color: #666;
+    margin-bottom: 3pt;
+  }
+
+  .exp-block { margin-bottom: 4pt; }
+  .exp-block:last-child { margin-bottom: 0; }
+  .exp-block-title {
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 1.5pt;
+  }
+
+  .exp-items { list-style: none; }
+  .exp-items li {
+    font-size: 7pt;
+    color: #333;
+    padding-left: 9pt;
+    position: relative;
+    margin-bottom: 2.5pt;
+    line-height: 1.6;
+  }
+  .exp-items li::before {
+    content: '·';
+    position: absolute;
+    left: 2pt; top: 0;
+    color: #555;
+    font-weight: 700;
+    font-size: 8pt;
+  }
+
+  .exp-sub { list-style: none; margin-top: 1pt; }
+  .exp-sub li {
+    font-size: 7pt;
+    color: #333;
+    padding-left: 17pt;
+    position: relative;
+    margin-bottom: 2pt;
+    line-height: 1.6;
+  }
+  .exp-sub li::before {
+    content: '·';
+    position: absolute;
+    left: 10pt; top: 0;
+    color: #555;
+    font-weight: 700;
+    font-size: 8pt;
+  }
+
+  .hl { font-weight: 700; color: #000; }
+
+  .other-item {
+    font-size: 7pt;
+    color: #333;
+    padding-left: 9pt;
+    position: relative;
+    margin-bottom: 2pt;
+    line-height: 1.6;
+  }
+  .other-item::before {
+    content: '·';
+    position: absolute;
+    left: 2pt; top: 0;
+    color: #555;
+    font-weight: 700;
+    font-size: 8pt;
+  }
+  .other-label {
+    font-weight: 700;
+    color: #000;
+  }
+  .patent-link {
+    color: #555;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="sidebar">
+    <div class="name">冰冰</div>
+    <div class="contact-item"><span class="contact-label">Tel</span><span>+86 139-0000-0000</span></div>
+    <div class="contact-item"><span class="contact-label">Mail</span><span>bingbing@example.com</span></div>
+    <div class="contact-item"><span class="contact-label">In</span><a href="https://www.linkedin.com/in/bingbing/">linkedin.com/in/bingbing</a></div>
+  </div>
+
+  <div class="main">
+
+    <div class="section">
+      <div class="section-title">个人总结</div>
+      <div class="summary-hl">Bing | 6年+互联网B端与AI产品经验 ｜ 前某大厂核心产品团队</div>
+      <div class="tag-row"><span class="tag">年度优秀员工</span><span class="tag">最佳创新奖</span><span class="tag">部门表彰</span></div>
+      <ul class="summary-list" style="margin-top:3pt;"><li>主导企业级SaaS产品从0到1的完整生命周期，具备复杂系统设计与多端落地经验</li><li>擅长通过数据驱动的产品决策与用户研究，持续提升核心业务指标与用户留存</li><li>具备AI大模型应用实战经验，可独立推动AI原生功能的产品定义与商业化验证</li></ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">教育经历</div>
+      
+      <div class="edu-header">
+        <div class="edu-school">复旦大学</div>
+        <div class="edu-date">2013/09-2017/06 ｜ 上海</div>
+      </div>
+      <div class="edu-detail">信息管理与信息系统 本科 管理学院 （优秀毕业生，GPA 3.8/4.0）</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">工作经历</div>
+      
+      <div class="exp-entry">
+        <div class="exp-header">
+          <div class="exp-company">未来科技有限公司（AI SaaS 方向）</div>
+          <div class="exp-date">2022/06-至今</div>
+        </div>
+        <div class="exp-role">高级产品经理 ｜ 上海</div>
+        
+        <div class="exp-block">
+          <div class="exp-block-title">1. 核心产品设计：构建智能化企业协作平台</div>
+          <ul class="exp-items"><li>产品架构设计：主导企业协作平台的核心模块（文档/任务/会议）的产品设计，在 <span class="hl">8 个月</span>内完成从0到1的商用MVP，获得首批 <span class="hl">50+</span> 企业客户签约</li><li>AI功能落地：将大模型能力深度融合至工作流，推出智能摘要、自动纪要、任务分配等AI原生功能，使用户核心任务完成效率提升 <span class="hl">40%</span></li><li>数据驱动迭代：建立完整的用户行为分析体系，通过漏斗分析与A/B测试，将新用户7日留存率从 <span class="hl">32%</span> 提升至 <span class="hl">58%</span></li></ul>
+          
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-block-title">2. 商业化与增长：推动产品从PMF到规模化</div>
+          <ul class="exp-items"><li>定价策略设计：主导产品分层定价体系的设计与落地，通过功能分级与使用量计费相结合，将付费转化率提升至 <span class="hl">25%</span></li><li>客户成功体系：搭建企业客户的标准化Onboarding流程，将客户首次核心功能使用时间从7天缩短至 <span class="hl">2天</span>，显著降低早期流失率</li></ul>
+          
+        </div>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-header">
+          <div class="exp-company">某互联网大厂（电商业务线）</div>
+          <div class="exp-date">2017/07-2022/05</div>
+        </div>
+        <div class="exp-role">产品经理 → 高级产品经理 ｜ 北京</div>
+        
+        <div class="exp-block">
+          <div class="exp-block-title">1. 交易链路优化：提升平台核心转化效率</div>
+          <ul class="exp-items"><li>结账流程重构：主导移动端结账页面的全面改版，通过减少操作步骤与优化信息展示，将结账转化率提升 <span class="hl">18%</span>，年化GMV增量超 <span class="hl">2亿元</span></li><li>搜索与推荐优化：与算法团队协作，重新定义搜索结果页的排序逻辑与展示样式，使搜索点击率提升 <span class="hl">22%</span>，搜索成交率提升 <span class="hl">15%</span></li></ul>
+          
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-block-title">2. 商家工具平台：赋能中小商家经营效率</div>
+          <ul class="exp-items"><li>数据看板产品：从0到1设计商家数据分析平台，整合销售、流量、客服等多维数据，上线后日活商家数达 <span class="hl">10万+</span></li><li>营销工具矩阵：</li></ul>
+          <ul class="exp-sub"><li>设计并推出优惠券、满减、限时折扣等标准化营销工具，支持商家自助配置，将营销活动创建效率提升 <span class="hl">60%</span></li><li>推出智能营销建议功能，基于历史数据为商家推荐最优促销策略，参与商家的活动GMV平均提升 <span class="hl">30%</span></li></ul>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-block-title">3. 跨团队协作与平台治理</div>
+          <ul class="exp-items"><li>标准规范建设：牵头制定平台商品信息质量标准，协同 <span class="hl">15+</span> 业务方完成存量数据治理，使搜索结果相关性评分提升 <span class="hl">12%</span></li><li>项目管理：主导多个跨部门重点项目，协调产研、运营、法务等多方资源，确保项目按时交付</li></ul>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">其他</div>
+      <div class="other-item"><span class="other-label">语言：</span>普通话（母语）、英语（流利，CET-6 610分）</div>
+      <div class="other-item"><span class="other-label">技能：</span>产品规划与设计、用户研究、数据分析（SQL/Python）、项目管理、原型设计（Figma/Axure）</div>
+      <div class="other-item"><span class="other-label">证书：</span>PMP 项目管理专业人士认证（2020）</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
